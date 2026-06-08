@@ -1,0 +1,99 @@
+﻿2026-04-08 16:23:34 - Disk space JSON generated: C:\xampp\htdocs\prod\conan\diskspace.json
+2026-04-08 16:28:17 	 Disk space JSON generated: C:\xampp\htdocs\prod\conan\diskspace.json
+2026-04-08 16:28:17 	 Disk space pie JSON generated: C:\xampp\htdocs\prod\conan\diskspace_pie.json
+2026-04-10 14:03:23 	 Failed to access Remote disk 172.16.28.209\E:: The WinRM client cannot process the request. Default authentication may be used with an IP address under the following conditions: the transport is HTTPS or the destination is in the TrustedHosts list, and explicit credentials are provided. Use winrm.cmd to configure TrustedHosts. Note that computers in the TrustedHosts list might not be authenticated. For more information on how to set TrustedHosts run the following command: winrm help config.
+2026-04-10 14:03:23 	 Failed to access Remote disk 172.16.28.189\C:: The WinRM client cannot process the request. Default authentication may be used with an IP address under the following conditions: the transport is HTTPS or the destination is in the TrustedHosts list, and explicit credentials are provided. Use winrm.cmd to configure TrustedHosts. Note that computers in the TrustedHosts list might not be authenticated. For more information on how to set TrustedHosts run the following command: winrm help config.
+2026-04-10 14:03:23 	 Failed to access Remote disk 172.16.28.189\E:: The WinRM client cannot process the request. Default authentication may be used with an IP address under the following conditions: the transport is HTTPS or the destination is in the TrustedHosts list, and explicit credentials are provided. Use winrm.cmd to configure TrustedHosts. Note that computers in the TrustedHosts list might not be authenticated. For more information on how to set TrustedHosts run the following command: winrm help config.
+2026-04-10 14:03:23 	 Failed to access Remote disk 172.16.28.189\C:: The WinRM client cannot process the request. Default authentication may be used with an IP address under the following conditions: the transport is HTTPS or the destination is in the TrustedHosts list, and explicit credentials are provided. Use winrm.cmd to configure TrustedHosts. Note that computers in the TrustedHosts list might not be authenticated. For more information on how to set TrustedHosts run the following command: winrm help config.
+2026-04-10 14:03:23 	 Failed to access Remote disk 172.16.28.189\E:: The WinRM client cannot process the request. Default authentication may be used with an IP address under the following conditions: the transport is HTTPS or the destination is in the TrustedHosts list, and explicit credentials are provided. Use winrm.cmd to configure TrustedHosts. Note that computers in the TrustedHosts list might not be authenticated. For more information on how to set TrustedHosts run the following command: winrm help config.
+2026-04-10 14:03:23 	 Failed to access Remote disk 172.16.30.147\E:: The WinRM client cannot process the request. Default authentication may be used with an IP address under the following conditions: the transport is HTTPS or the destination is in the TrustedHosts list, and explicit credentials are provided. Use winrm.cmd to configure TrustedHosts. Note that computers in the TrustedHosts list might not be authenticated. For more information on how to set TrustedHosts run the following command: winrm help config.
+2026-04-10 14:03:23 	 Disk space JSON generated: C:\xampp\htdocs\prod\conan\diskspace.json
+2026-04-10 14:03:23 	 Disk space pie JSON generated: C:\xampp\htdocs\prod\conan\diskspace_pie.json
+2026-04-10 14:14:21 	 Failed to access Remote disk 172.16.30.147\E:: The client cannot connect to the destination specified in the request. Verify that the service on the destination is running and is accepting requests. Consult the logs and documentation for the WS-Management service running on the destination, most commonly IIS or WinRM. If the destination is the WinRM service, run the following command on the destination to analyze and configure the WinRM service: "winrm quickconfig".
+2026-04-10 14:14:21 	 Disk space JSON generated: C:\xampp\htdocs\prod\conan\diskspace.json
+2026-04-10 14:14:21 	 Disk space pie JSON generated: C:\xampp\htdocs\prod\conan\diskspace_pie.json
+2026-04-10 14:42:28 	 Failed to access Remote disk 172.16.30.147\E:: The client cannot connect to the destination specified in the request. Verify that the service on the destination is running and is accepting requests. Consult the logs and documentation for the WS-Management service running on the destination, most commonly IIS or WinRM. If the destination is the WinRM service, run the following command on the destination to analyze and configure the WinRM service: "winrm quickconfig".
+2026-04-10 14:42:28 	 Disk space JSON generated: C:\xampp\htdocs\prod\conan\diskspace.json
+2026-04-10 14:42:28 	 Disk space pie JSON generated: C:\xampp\htdocs\prod\conan\diskspace_pie.json
+2026-04-10 15:21:12 	 Disk space JSON generated: C:\xampp\htdocs\prod\conan\diskspace.json
+2026-04-10 15:21:12 	 Disk space pie JSON generated: C:\xampp\htdocs\prod\conan\diskspace_pie.json
+2026-04-10 16:38:41 	 Failed to access Network disk X: Cannot find drive. A drive with the name 'X' does not exist.
+2026-04-10 16:38:41 	 Failed to access Network disk Y: Cannot find drive. A drive with the name 'Y' does not exist.
+2026-04-10 16:38:41 	 Failed to access Remote disk 172.16.30.231\C:: Access is denied.
+2026-04-10 16:38:41 	 Failed to access Remote disk 172.16.30.194\C:: Access is denied.
+2026-04-10 16:38:41 	 Failed to access Remote disk 172.16.30.194\E:: Access is denied.
+2026-04-10 16:38:41 	 Failed to access Remote disk 172.16.28.209\E:: Access is denied.
+2026-04-10 16:38:41 	 Failed to access Remote disk 172.16.28.189\C:: Access is denied.
+2026-04-10 16:38:41 	 Failed to access Remote disk 172.16.28.189\E:: Access is denied.
+2026-04-10 16:38:41 	 Failed to access Remote disk 172.16.28.189\C:: Access is denied.
+2026-04-10 16:38:41 	 Failed to access Remote disk 172.16.28.189\E:: Access is denied.
+2026-04-10 16:38:41 	 Failed to access Remote disk 172.16.30.147\E:: Access is denied.
+2026-04-10 16:38:41 	 Disk space JSON generated: C:\xampp\htdocs\prod\conan\diskspace.json
+2026-04-10 16:38:41 	 Disk space pie JSON generated: C:\xampp\htdocs\prod\conan\diskspace_pie.json
+2026-04-13 08:19:19 	 Disk space JSON generated: C:\xampp\htdocs\prod\conan\diskspace.json
+2026-04-13 08:19:19 	 Disk space pie JSON generated: C:\xampp\htdocs\prod\conan\diskspace_pie.json
+2026-04-13 09:51:27 	 Disk space JSON generated: C:\xampp\htdocs\prod\conan\diskspace.json
+2026-04-13 09:51:27 	 Disk space pie JSON generated: C:\xampp\htdocs\prod\conan\diskspace_pie.json
+2026-04-13 10:02:28 	 Disk space JSON generated: C:\xampp\htdocs\prod\conan\diskspace.json
+2026-04-13 16:02:46 	 Disk space pie JSON generated: C:\xampp\htdocs\prod\conan\diskspace_pie.json
+2026-04-13 16:03:11 	 Disk space JSON generated: C:\xampp\htdocs\prod\conan\diskspace.json
+
+
+CLEAR
+exit
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+eixt
+
+
+
+exit
+
+
+
+
+
+
+Write-Log 
+2026-04-13 16:03:11 	 Disk space JSON generated: C:\xampp\htdocs\prod\conan\diskspace.json
+
+
+Write-Log 
+2026-04-13 16:03:11 	 Disk space JSON generated: C:\xampp\htdocs\prod\conan\diskspace.json
+
+
+Write-Log 
+2026-04-13 16:03:11 	 Disk space JSON generated: C:\xampp\htdocs\prod\conan\diskspace.json
+
+
+Write-Log 
+2026-04-13 16:04:04 	 Disk space JSON generated: C:\xampp\htdocs\prod\conan\diskspace.json
+2026-04-13 16:04:04 	 Disk space pie JSON generated: C:\xampp\htdocs\prod\conan\diskspace_pie.json
+2026-04-27 09:53:55 	 Disk space JSON generated: C:\xampp\htdocs\prod\conan\diskspace.json
+2026-04-27 09:53:55 	 Disk space pie JSON generated: C:\xampp\htdocs\prod\conan\diskspace_pie.json
+2026-05-04 16:53:39 	 Disk space JSON generated: C:\xampp\htdocs\prod\conan\diskspace.json
+2026-05-04 16:53:39 	 Disk space pie JSON generated: C:\xampp\htdocs\prod\conan\diskspace_pie.json
+2026-05-07 09:54:08 	 Disk space JSON generated: C:\xampp\htdocs\prod\conan\diskspace.json
+2026-05-07 09:54:08 	 Disk space pie JSON generated: C:\xampp\htdocs\prod\conan\diskspace_pie.json
+2026-05-07 10:11:40 	 Disk space JSON generated: C:\xampp\htdocs\prod\conan\diskspace.json
+2026-05-07 10:11:40 	 Disk space pie JSON generated: C:\xampp\htdocs\prod\conan\diskspace_pie.json
+2026-05-07 10:22:45 	 Disk space JSON generated: C:\xampp\htdocs\prod\conan\diskspace.json
+2026-05-07 10:22:45 	 Disk space pie JSON generated: C:\xampp\htdocs\prod\conan\diskspace_pie.json

@@ -1,0 +1,155 @@
+﻿[
+    {
+        "FolderName":  "PRICS_URC_DAILY",
+        "FolderPath":  "\\\\172.24.27.84\\mfm\\Database_Server_BKP\\PRICS_URC\\PRICS_URC_DAILY",
+        "Type":  "DAILY",
+        "LastUpdate":  "2026-05-15T00:00:00",
+        "LatestFile":  "Test_MSL_PRICSWMS_Suite_Diff_20260515.bak",
+        "FileSizeMB":  0.1,
+        "Status":  "OK"
+    },
+    {
+        "FolderName":  "Diff_BKP",
+        "FolderPath":  "\\\\172.24.27.84\\mfm\\Database_Server_BKP\\CSW_BKP\\Diff_BKP",
+        "Type":  "DAILY",
+        "LastUpdate":  "2026-05-15T00:00:00",
+        "LatestFile":  "SCPRDMSTARC_Diff_20260515.bak",
+        "FileSizeMB":  0.09,
+        "Status":  "OK"
+    },
+    {
+        "FolderName":  "tsd_inventory",
+        "FolderPath":  "\\\\172.24.27.84\\mfm\\sql\\tsd_inventory",
+        "Type":  "DAILY",
+        "LastUpdate":  "2026-05-14T00:00:00",
+        "LatestFile":  "20260514.MSLTSDDB_msl_tsd_db.sql",
+        "FileSizeMB":  1.64,
+        "Status":  "OK"
+    },
+    {
+        "FolderName":  "converter",
+        "FolderPath":  "\\\\172.24.27.84\\mfm\\sql\\converter",
+        "Type":  "DAILY",
+        "LastUpdate":  "2026-05-14T00:00:00",
+        "LatestFile":  "20260514.ZFGLDB_prod_zfgl.sql",
+        "FileSizeMB":  0,
+        "Status":  "FAILED"
+    },
+    {
+        "FolderName":  "cdims",
+        "FolderPath":  "\\\\172.24.27.84\\mfm\\sql\\cdims",
+        "Type":  "DAILY",
+        "LastUpdate":  "2026-05-14T00:00:00",
+        "LatestFile":  "20260514.CIMSDB_prod_cims.sql",
+        "FileSizeMB":  533.95,
+        "Status":  "OK"
+    },
+    {
+        "FolderName":  "TLG_ROIP_BKP",
+        "FolderPath":  "\\\\172.24.27.84\\mfm\\Database_Server_BKP\\TLG_ROIP_BKP",
+        "Type":  "WEEKLY",
+        "LastUpdate":  "2026-05-10T12:03:30",
+        "LatestFile":  "amos_2026-05-10_12-00-00.bak",
+        "FileSizeMB":  4073.17,
+        "Status":  "OK"
+    },
+    {
+        "FolderName":  "SAPB1_BKP",
+        "FolderPath":  "\\\\172.24.27.84\\mfm\\Database_Server_BKP\\SAPB1_BKP",
+        "Type":  "WEEKLY",
+        "LastUpdate":  "2026-05-10T00:02:20",
+        "LatestFile":  "ODI_2020_Live.bak",
+        "FileSizeMB":  6753.34,
+        "Status":  "OK"
+    },
+    {
+        "FolderName":  "SOFTRAK_DB",
+        "FolderPath":  "\\\\172.24.27.84\\mfm\\Database_Server_BKP\\SOFTRAK_DB",
+        "Type":  "WEEKLY",
+        "LastUpdate":  "2026-05-10T00:00:00",
+        "LatestFile":  "SOFTRAK_backup_20260510.bak",
+        "FileSizeMB":  1734.62,
+        "Status":  "OK"
+    },
+    {
+        "FolderName":  "PRICS_URC_WEEKLY",
+        "FolderPath":  "\\\\172.24.27.84\\mfm\\Database_Server_BKP\\PRICS_URC\\PRICS_URC_WEEKLY",
+        "Type":  "WEEKLY",
+        "LastUpdate":  "2026-05-10T00:00:00",
+        "LatestFile":  "Test_MSL_PRICSWMS_Suite_Full_20260510.bak",
+        "FileSizeMB":  16.59,
+        "Status":  "OK"
+    },
+    {
+        "FolderName":  "Icebox",
+        "FolderPath":  "\\\\172.24.27.84\\mfm\\Database_Server_BKP\\Icebox",
+        "Type":  "WEEKLY",
+        "LastUpdate":  "2026-05-10T00:00:00",
+        "LatestFile":  "IMS_Live_Full_20260510.bak",
+        "FileSizeMB":  16.91,
+        "Status":  "OK"
+    },
+    {
+        "FolderName":  "Full_BKP",
+        "FolderPath":  "\\\\172.24.27.84\\mfm\\Database_Server_BKP\\CSW_BKP\\Full_BKP",
+        "Type":  "WEEKLY",
+        "LastUpdate":  "2026-05-10T00:00:00",
+        "LatestFile":  "SCPRDMSTARC_Full_20260510.bak",
+        "FileSizeMB":  17.7,
+        "Status":  "OK"
+    },
+    {
+        "FolderName":  "cdims",
+        "FolderPath":  "\\\\172.24.27.84\\mfm\\files\\cdims",
+        "Type":  "WEEKLY",
+        "LastUpdate":  "2026-05-09T00:00:00",
+        "LatestFile":  "cims_masterfile_sync_20260509.zip",
+        "FileSizeMB":  5.49,
+        "Status":  "OK"
+    },
+    {
+        "FolderName":  "tsd_inventory",
+        "FolderPath":  "\\\\172.24.27.84\\mfm\\files\\tsd_inventory",
+        "Type":  "WEEKLY",
+        "LastUpdate":  "2026-05-09T00:00:00",
+        "LatestFile":  "tsd_portal_20260509.zip",
+        "FileSizeMB":  36.41,
+        "Status":  "OK"
+    },
+    {
+        "FolderName":  "billing",
+        "FolderPath":  "\\\\172.24.27.84\\mfm\\files\\billing",
+        "Type":  "WEEKLY",
+        "LastUpdate":  "2026-05-09T00:00:00",
+        "LatestFile":  "billingportal_rclocal_20260509.zip",
+        "FileSizeMB":  9.86,
+        "Status":  "OK"
+    },
+    {
+        "FolderName":  "lsc_inventory",
+        "FolderPath":  "\\\\172.24.27.84\\mfm\\sql\\lsc_inventory",
+        "Type":  "DAILY",
+        "LastUpdate":  "2026-04-09T00:00:00",
+        "LatestFile":  "20260409.LSCINVDB_prod_lsc_inventory.sql",
+        "FileSizeMB":  0.73,
+        "Status":  "STALE"
+    },
+    {
+        "FolderName":  "lsc_inventory",
+        "FolderPath":  "\\\\172.24.27.84\\mfm\\files\\lsc_inventory",
+        "Type":  "WEEKLY",
+        "LastUpdate":  "2026-04-07T00:00:00",
+        "LatestFile":  "lsc_inventory_autobackup_20260407.zip",
+        "FileSizeMB":  0.26,
+        "Status":  "STALE"
+    },
+    {
+        "FolderName":  "converter",
+        "FolderPath":  "\\\\172.24.27.84\\mfm\\files\\converter",
+        "Type":  "WEEKLY",
+        "LastUpdate":  "2026-02-09T00:00:00",
+        "LatestFile":  "zfgl_20260209.zip",
+        "FileSizeMB":  93.91,
+        "Status":  "STALE"
+    }
+]

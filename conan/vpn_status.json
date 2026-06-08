@@ -1,0 +1,22 @@
+[
+    {
+        "server":  "CPFI APP",
+        "ip":  "10.10.72.7",
+        "status":  "UP",
+        "timestamp":  {
+                          "value":  "\/Date(1776231643197)\/",
+                          "DisplayHint":  2,
+                          "DateTime":  "Wednesday, April 15, 2026 1:40:43 PM"
+                      }
+    },
+    {
+        "server":  "CPFI DB",
+        "ip":  "10.10.72.8",
+        "status":  "UP",
+        "timestamp":  {
+                          "value":  "\/Date(1776231643528)\/",
+                          "DisplayHint":  2,
+                          "DateTime":  "Wednesday, April 15, 2026 1:40:43 PM"
+                      }
+    }
+]

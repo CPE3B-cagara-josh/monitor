@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Website & Server Monitor</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f9f6f1;
+      color: #4b2e2e;
+    }
+
+    .header {
+      background: linear-gradient(to right, #8b5e3c, #a9744f);
+      color: #fff;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header-title {
+      display: flex;
+      align-items: center;
+      font-size: 1.2rem;
+    }
+
+    .header img {
+      height: 40px;
+      margin-right: 10px;
+    }
+
+    .time {
+      font-size: 1rem;
+    }
+
+    .slide {
+      display: none;
+      padding: 1rem;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 1rem;
+      color: #5a3e36;
+    }
+
+    .grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .card {
+      width: 360px;
+      background: #fff8f0;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 0.5rem 1rem;
+      font-weight: bold;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      background-color: #7b4b3a;
+    }
+
+    iframe {
+      width: 100%;
+      height: 250px;
+      border: none;
+    }
+
+    .card-footer {
+      background: #f3e6d7;
+      padding: 0.5rem;
+      text-align: center;
+    }
+
+    .card-footer a {
+      color: #8b5e3c;
+      text-decoration: none;
+    }
+
+    .server-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .server-card {
+      background: #fffaf4;
+      padding: 1rem;
+      border-radius: 16px;
+      border: 4px solid transparent;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .server-card[data-status="up"] {
+      border-color: olive;
+      animation: heartbeat 1.5s infinite;
+    }
+
+    .server-card[data-status="down"] {
+      border-color: darkred;
+      animation: none;
+    }
+
+    @keyframes heartbeat {
+      0%,100% { border-color: olive; box-shadow: 0 0 10px rgba(128,128,0,0.3); }
+      50% { border-color: #b3b300; box-shadow: 0 0 20px rgba(179,179,0,0.6); }
+    }
+
+    .charts-container {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      padding: 2rem;
+      justify-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .charts-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .chart-box {
+      background: #fffaf4;
+      padding: 1rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 520px;
+      height: 380px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    #loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #fff;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    .loader-content img {
+      width: 200px;
+      height: 200px;
+      margin-bottom: 1rem;
+    }
+
+    .loader-content p {
+      font-size: 1.2rem;
+      color: #8b5e3c;
+    }
+  </style>
+</head>
+<body>
+<!-- Loading Screen -->
+<div id="loading-overlay">
+  <div class="loader-content">
+    <img src="msl_loading_tr.gif" alt="Loading..." />
+  </div>
+</div>
+
+<!-- Header -->
+<div class="header">
+  <div class="header-title">
+    <img src="tsd_Logo.png" alt="Logo">
+    Website and Server Monitoring
+  </div>
+  <div class="time" id="clock">--:--:--</div>
+</div>
+
+<!-- Slide 1 -->
+<div class="slide active" id="websites-slide">
+  <h1>🌐 Website Monitor</h1>
+  <div class="grid" id="website-grid"></div>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide" id="servers-slide">
+  <h1>🖥️ Server Monitor</h1>
+  <div class="server-grid" id="server-grid"></div>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide" id="forecast-slide">
+  <h1>📊 Server CPU & Memory</h1>
+  <div class="charts-container" id="charts-container"></div>
+</div>
+
+<script>
+const alertSound = new Audio("beeep.mp3");
+
+const websites = [
+  { name: "Lorenzo Shipping", url: "https://www.lorenzoshipping.com" },
+  { name: "NMC Agency", url: "https://www.nmcagency.com.ph/" },
+  { name: "MFPI", url: "https://mfpi.com.ph/" },
+  { name: "Icebox Logistics", url: "https://iceboxlogistics.com.ph/" },
+  { name: "OneStop Logistics", url: "https://onestoplogistics.msl.com.ph/" },
+  { name: "OneStop Distribution", url: "https://www.onestopdistributioninc.com/" },
+  { name: "OneStop Distribution E-commerce", url: "https://shop.onestopdistributioninc.com" },
+  { name: "Worldwide Food Supply", url: "https://www.worldwidefoodsupplyinc.com" },
+  { name: "Billing Portal", url: "http://172.16.29.74:8001" },
+  { name: "CDIMS Portal", url: "http://172.16.28.236:8001" },
+  { name: "OPS Converter", url: "http://172.24.26.142:8001" },
+  { name: "TSD Inventory", url: "http://172.24.26.142:9001" },
+  { name: "CAR Portal", url: "http://172.24.27.49:7001" },
+  { name: "KREAS", url: "http://172.24.27.49:7003" }
+];
+
+const allServers = [
+  { name: 'CPFI APP', ip: '10.10.72.7' },
+  { name: 'CPFI DB', ip: '10.10.72.8' },
+  { name: 'CSW DB', ip: '172.16.30.194' },
+  { name: 'CSW APP', ip: '172.16.30.231' },
+  { name: 'BILLING PORTAL', ip: '172.16.29.74', port: '8001' },
+  { name: 'CDIMS PORTAL', ip: '172.16.28.236', port: '8001' },
+  { name: 'CONVERTER PORTAL', ip: '172.24.26.142', port: '8001' },
+  { name: 'LSC INVENTORY', ip: '172.24.26.142', port: '9001' },
+  { name: 'CAR PORTAL', ip: '172.24.27.49', port: '7001' },
+  { name: 'KREAS', ip: '172.24.27.49', port: '7003' }
+];
+
+const chartServers = [
+  { name: 'CPFI APP', ip: '10.10.72.7' },
+  { name: 'CPFI DB', ip: '10.10.72.8' },
+  { name: 'CSW DB', ip: '172.16.30.194' },
+  { name: 'CSW APP', ip: '172.16.30.231' }
+];
+
+// Clock
+function updateClock() {
+  document.getElementById("clock").textContent = new Date().toLocaleTimeString();
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// Wake Lock
+let wakeLock = null;
+async function requestWakeLock() {
+  try { wakeLock = await navigator.wakeLock.request("screen"); } 
+  catch (err) { console.warn("Wake Lock failed:", err); }
+}
+document.addEventListener("visibilitychange", () => {
+  if (wakeLock !== null && document.visibilityState === "visible") requestWakeLock();
+});
+requestWakeLock();
+
+// Loader hide fallback
+function hideLoader() {
+  const overlay = document.getElementById('loading-overlay');
+  if(overlay) overlay.style.display='none';
+}
+window.addEventListener('load', hideLoader);
+setTimeout(hideLoader, 3000);
+
+// Create website cards
+const websiteGrid = document.getElementById("website-grid");
+websites.forEach(site => {
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = `
+    <div class="card-header">
+      <span>${site.name}</span><span class="status">🟢</span>
+    </div>
+    <iframe src="${site.url}" onerror="this.previousElementSibling.querySelector('.status').textContent='🔴'; alertSound.play();"></iframe>
+    <div class="card-footer"><a href="${site.url}" target="_blank">🔗 Visit</a></div>
+  `;
+  websiteGrid.appendChild(card);
+});
+
+// Server status check every 30s
+function updateServerStatus() {
+  const serverGrid = document.getElementById("server-grid");
+  serverGrid.innerHTML = "";
+
+  allServers.forEach(server => {
+    const card = document.createElement("div");
+    card.className = "server-card";
+    card.dataset.status = "checking";
+
+    const idSuffix = server.port ? `${server.ip.replace(/\./g, '-')}-${server.port}` : server.ip.replace(/\./g, '-');
+    const statusId = `status-${idSuffix}`;
+    const timeId = `time-${idSuffix}`;
+
+    card.innerHTML = `
+      <div class="server-info">
+        <div class="server-details">
+          <h3>${server.name}</h3>
+          <p>IP: ${server.ip}</p>
+          <p id="${timeId}">Last Checked: --</p>
+          <p class="status" id="${statusId}">⏳ Checking...</p>
+        </div>
+      </div>
+    `;
+    serverGrid.appendChild(card);
+    checkServerStatus(server, card, statusId, timeId);
+  });
+}
+
+// Check each server
+function checkServerStatus(server, card, statusId, timeId) {
+  const statusEl = document.getElementById(statusId);
+  const timeEl = document.getElementById(timeId);
+  const url = server.port
+    ? `check_server.php?ip=${server.ip}&port=${server.port}`
+    : `check_server.php?ip=${server.ip}`;
+
+  fetch(url)
+    .then(res => res.text())
+    .then(result => {
+      const now = new Date().toLocaleTimeString();
+      if(result.trim()==="UP") {
+        statusEl.innerHTML = "✅ UP";
+        card.dataset.status = "up";
+      } else {
+        statusEl.innerHTML = "❌ DOWN";
+        card.dataset.status = "down";
+        alertSound.play();
+      }
+      timeEl.textContent = "Last Checked: " + now;
+    })
+    .catch(()=>{
+      statusEl.innerHTML = "❌ DOWN";
+      card.dataset.status = "down";
+      timeEl.textContent = "Last Checked: " + new Date().toLocaleTimeString();
+      alertSound.play();
+    });
+}
+
+// Initial check & interval
+updateServerStatus();
+setInterval(updateServerStatus, 30000);
+
+// Draw charts
+function drawCharts() {
+  fetch("status_all.json")
+    .then(res => res.json())
+    .then(data => {
+      const chartContainer = document.getElementById("charts-container");
+      chartContainer.innerHTML = "";
+
+      chartServers.forEach(server => {
+
+        const entries = data
+          .filter(d => d.PSComputerName === server.ip)
+          .filter(d => (new Date() - new Date(d.timestamp)) <= 3600000);
+
+        entries.sort((a,b)=>new Date(a.timestamp)-new Date(b.timestamp));
+
+        const latest = entries.length > 0 ? entries[entries.length-1] : null;
+
+        // Detect unreachable or stale server
+        if(!latest || (new Date() - new Date(latest.timestamp)) > 120000){
+
+          const box = document.createElement("div");
+          box.className = "chart-box";
+
+          const lastUpdate = latest
+            ? new Date(latest.timestamp).toLocaleTimeString()
+            : "No Data";
+
+          box.innerHTML = `
+            <h3 style="text-align:center;">${server.name}</h3>
+            <div style="flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;">
+              <div style="font-size:26px;color:darkred;font-weight:bold;">
+                ❌ SERVER NOT REACHABLE
+              </div>
+              <div style="margin-top:10px;font-size:16px;color:#555;">
+                Last Update: ${lastUpdate}
+              </div>
+            </div>
+          `;
+
+          chartContainer.appendChild(box);
+          return;
+        }
+
+        const timestamps = entries.map(e => {
+          const t = new Date(e.timestamp);
+          return `${t.getHours()}:${t.getMinutes().toString().padStart(2,'0')}`;
+        });
+
+        const cpuData = entries.map(e => e.cpu);
+        const memData = entries.map(e => e.memoryUsedPercent);
+
+        const box = document.createElement("div");
+        box.className = "chart-box";
+
+        const canvasId = `chart-${server.ip.replace(/\./g,'-')}`;
+
+        box.innerHTML = `
+          <h3 style="text-align:center;">${server.name}</h3>
+          <div style="flex:1; position:relative;">
+            <canvas id="${canvasId}" style="position:absolute;top:0;left:0;width:100%;height:100%;"></canvas>
+          </div>
+        `;
+
+        chartContainer.appendChild(box);
+
+        new Chart(document.getElementById(canvasId), {
+          type:'line',
+          data:{
+            labels:timestamps,
+            datasets:[
+              {
+                label:'CPU (%)',
+                data:cpuData,
+                borderColor:'#cc3300',
+                backgroundColor:'rgba(204,51,0,0.1)',
+                tension:0.3
+              },
+              {
+                label:'Memory (%)',
+                data:memData,
+                borderColor:'#336699',
+                backgroundColor:'rgba(51,102,153,0.1)',
+                tension:0.3
+              }
+            ]
+          },
+          options:{
+            responsive:true,
+            animation:false,
+            maintainAspectRatio:false,
+            plugins:{ legend:{ position:'bottom' } },
+            scales:{
+              y:{ beginAtZero:true, max:100, title:{ display:true, text:'% Usage' }},
+              x:{ title:{ display:true, text:'Time' }}
+            }
+          }
+        });
+
+      });
+    })
+    .catch(err=>{
+      console.error("Chart loading error:", err);
+    });
+}
+
+// Draw charts every 30s
+drawCharts();
+setInterval(drawCharts, 30000);
+
+// Slide rotation every 1 min
+let slideIndex=0;
+const slides=document.querySelectorAll(".slide");
+setInterval(()=>{
+  slides[slideIndex].classList.remove("active");
+  slideIndex=(slideIndex+1)%slides.length;
+  slides[slideIndex].classList.add("active");
+},60000);
+</script>
+</body>
+</html>

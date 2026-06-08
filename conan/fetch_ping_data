@@ -1,0 +1,69 @@
+<?php
+// 1️⃣ Database Connection
+$conn = mysqli_connect("localhost", "root", "", "serverping_db");
+if (!$conn) {
+    die("Connection failed: " . mysqli_connect_error());
+}
+
+// 2️⃣ Fetch Latest Utilization Data
+$sql = "SELECT datetime, cpu_load_percentage, memory_usage_percentage FROM utilization_cpfi_app ORDER BY datetime DESC LIMIT 60";
+$result = $conn->query($sql);
+
+$data = ["labels" => [], "cpu" => [], "memory" => []];
+
+if ($result->num_rows > 0) {
+    while ($row = $result->fetch_assoc()) {
+        $data["labels"][] = $row["datetime"];
+        $data["cpu"][] = $row["cpu_load_percentage"];
+        $data["memory"][] = $row["memory_usage_percentage"];
+    }
+}
+
+$jsonData = json_encode($data);
+?>
+
+<!-- 3️⃣ Canvas Element for the Chart -->
+<canvas id="utilizationChart"></canvas>
+
+<!-- 4️⃣ Load Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+// 5️⃣ Render Chart on Page Load
+document.addEventListener("DOMContentLoaded", function () {
+    var ctx = document.getElementById("utilizationChart").getContext("2d");
+
+    // Fetch utilization data from PHP
+    var chartData = <?php echo $jsonData; ?>;
+    
+    var utilizationChart = new Chart(ctx, {
+        type: "line",
+        data: {
+            labels: chartData.labels.reverse(), // Reverse to show the latest first
+            datasets: [
+                {
+                    label: "CPU Load (%)",
+                    data: chartData.cpu.reverse(),
+                    borderColor: "rgba(255, 99, 132, 1)",
+                    borderWidth: 2,
+                    fill: false
+                },
+                {
+                    label: "Memory Usage (%)",
+                    data: chartData.memory.reverse(),
+                    borderColor: "rgba(54, 162, 235, 1)",
+                    borderWidth: 2,
+                    fill: false
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                x: { display: true },
+                y: { beginAtZero: true }
+            }
+        }
+    });
+});
+</script>

@@ -1,0 +1,25 @@
+=====================
+2024-01-05 15:57:10
+SEND EMAIL SUCCESS 
+paul.abarientos@msl.com.p
+delete from dev_correction_action_portal_db.trx01_autoemail where car_id='TANK-ICF24-NC-001' and mail_type='DEPARTMENT'
+=====================
+2024-01-05 16:11:03
+SEND EMAIL SUCCESS 
+paul.abarientos@msl.com.p
+delete from dev_correction_action_portal_db.trx01_autoemail where car_id='TANK-ICF24-NC-001' and mail_type='DEPARTMENT'
+=====================
+2024-01-05 16:36:59
+SEND EMAIL SUCCESS 
+paul.abarientos@msl.com.ph
+delete from dev_correction_action_portal_db.trx01_autoemail where car_id='TANK-ICF24-NC-001' and mail_type='DEPARTMENT'
+=====================
+2024-01-05 17:12:50
+SEND EMAIL SUCCESS 
+paul.abarientos@msl.com.ph;
+delete from dev_correction_action_portal_db.trx01_autoemail where car_id='TANK-ICF24-NC-001' and mail_type='DEPARTMENT'
+=====================
+2024-01-07 18:34:42
+SEND EMAIL SUCCESS 
+paul.abarientos@msl.com.ph;
+delete from dev_correction_action_portal_db.trx01_autoemail where car_id='TANK-ICF24-NC-001' and mail_type='DEPARTMENT'

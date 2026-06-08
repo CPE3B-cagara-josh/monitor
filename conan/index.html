@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Website & Server Monitor</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f9f6f1;
+      color: #4b2e2e;
+    }
+    .header {
+      background: linear-gradient(to right, #8b5e3c, #a9744f);
+      color: #fff;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .header-title {
+      display: flex;
+      align-items: center;
+      font-size: 1.2rem;
+    }
+    .header img {
+      height: 40px;
+      margin-right: 10px;
+    }
+    .time { font-size: 1rem; }
+    .slide { display: none; padding: 1rem; }
+    .slide.active { display: block; }
+    h1 { text-align: center; margin-bottom: 1rem; color: #5a3e36; }
+	.grid { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 1rem;}
+    .card { width: 360px; background: #fff8f0; border-radius: 12px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05); overflow: hidden; }
+    .card-header { padding: 0.5rem 1rem; font-weight: bold; color: #fff; display: flex; justify-content: space-between; }
+    iframe { width: 100%; height: 250px; border: none; }
+    .card-footer { background: #f3e6d7; padding: 0.5rem; font-size : 0.9rem; line-height: 1.4; text-align: left; }
+    .card-footer a { color: #8b5e3c; text-decoration: none; }
+    .server-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+    .server-card { background: #fffaf4; padding: 1rem; border-radius: 16px; border: 4px solid transparent; box-shadow: 0 6px 20px rgba(0,0,0,0.05); transition: border-color 0.3s, box-shadow 0.3s; }
+    .server-card[data-status="up"] { border-color: olive; animation: heartbeat 1.5s infinite; }
+    .server-card[data-status="down"] { border-color: darkred; animation: none; }
+    @keyframes heartbeat { 0%,100% { border-color: olive; box-shadow: 0 0 10px rgba(128,128,0,0.3); } 50% { border-color: #b3b300; box-shadow: 0 0 20px rgba(179,179,0,0.6); } }
+.charts-container { 
+  display: grid; 
+  grid-template-columns: repeat(2, 1fr); 
+  gap: 0.8rem; 
+  padding: 0.5rem; 
+}
+
+@media (max-width: 900px) { 
+  .charts-container { 
+    grid-template-columns: 1fr; 
+  } 
+}
+.chart-box {
+  background: #fffaf4;
+  padding: 0.8rem;           
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  width: 100%;
+  height: 280px;             
+  display: flex;
+  flex-direction: column;
+}
+	#loading-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #fff; z-index: 9999; display: flex; align-items: center; justify-content: center; flex-direction: column; }
+    .loader-content img { width: 200px; height: 200px; margin-bottom: 1rem; }
+    .loader-content p { font-size: 1.2rem; color: #8b5e3c; }
+    .backup-pending { border: 3px dashed #c62828; animation: heartbeat 1.5s infinite; }
+	#backup-status {
+  display: block;   
+#backup-status {
+  display: block;
+}
+
+.backup-section h2 {
+  text-align: left;
+  color: #5a3e36;
+  margin: 15px 0 10px 5px;
+  font-size: 1.3rem;
+}
+.backup-section h2 {
+  text-align: left;
+  color: #5a3e36;
+  margin: 15px 0 10px 5px;
+  font-size: 1.3rem;
+}
+.backup-section {
+  margin-bottom: 25px;
+}
+}
+  </style>
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div id="loading-overlay">
+  <div class="loader-content">
+    <img src="msl_loading_tr.gif" alt="Loading..." />
+  </div>
+</div>
+
+<!-- Header -->
+<div class="header">
+  <div class="header-title">
+    <img src="tsd_Logo.png" alt="Logo">
+    Website and Server Monitoring
+  </div>
+  <div class="time" id="clock">--:--:--</div>
+</div>
+
+<!-- Slide 1 -->
+<div class="slide active" id="websites-slide">
+  <h1>🌐 Website Monitor</h1>
+  <div style="text-align: center; margin-bottom: 1.5rem; gap: 1rem; display: flex; justify-content: center;">
+    <button onclick="manualCheckStatus(event)" style="padding: 10px 20px; background: #2e7d32; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 1rem;">⚙️ Check Status Now</button>
+    <button onclick="location.reload()" style="padding: 10px 20px; background: #1565c0; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 1rem;">🔄 Refresh Page</button>
+  </div>
+  <div class="grid" id="website-grid"></div>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide" id="servers-slide">
+  <h1>🖥️ Server Monitor</h1>
+  <div class="server-grid" id="server-grid"></div>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide" id="forecast-slide">
+  <h1>📊 Server CPU & Memory</h1>
+  <div class="charts-container" id="charts-container"></div>
+</div>
+
+<!-- Slide 4 -->
+<div class="slide" id="backup-slide">
+  <h1>💾 Backup & Folder Monitor</h1>
+  <div class="grid" id="backup-status"></div>
+</div>
+
+<!-- Slide 5 -->
+<div class="slide" id="diskspace-slide">
+  <h1>💽 Disk Space Monitor</h1>
+  <div class="grid" id="diskspace-charts"></div>
+</div>
+
+<script>
+const alertSound = new Audio("beeep.mp3");
+
+// Clock
+function updateClock() {
+  document.getElementById("clock").textContent = new Date().toLocaleTimeString();
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// Wake Lock
+let wakeLock = null;
+async function requestWakeLock() {
+  try { wakeLock = await navigator.wakeLock.request("screen"); } 
+  catch (err) { console.warn("Wake Lock failed:", err); }
+}
+document.addEventListener("visibilitychange", () => {
+  if (wakeLock !== null && document.visibilityState === "visible") requestWakeLock();
+});
+requestWakeLock();
+
+// Loader hide fallback
+function hideLoader() {
+  const overlay = document.getElementById('loading-overlay');
+  if(overlay) overlay.style.display='none';
+}
+window.addEventListener('load', hideLoader);
+setTimeout(hideLoader, 3000);
+
+// ------------------- Website Monitor -------------------
+// Fetch status from database and update status bars (keep iframes)
+async function manualCheckStatus(event) {
+  const btn = event.currentTarget;
+  btn.disabled = true;
+  btn.textContent = '⏳ Checking...';
+  
+  try {
+    // Trigger the check script
+    const checkResponse = await fetch('api_trigger_check.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' }
+    });
+    
+    const checkData = await checkResponse.json();
+    
+    if (checkData.success) {
+      alert('✓ Website status check completed!\nDatabase has been updated.');
+      // Reload websites after 1 second to show updated data
+      setTimeout(() => {
+        loadWebsites();
+      }, 1000);
+    } else {
+      alert('✗ Error: ' + (checkData.message || 'Unknown error'));
+    }
+  } catch (error) {
+    alert('✗ Error triggering check: ' + error.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '⚙️ Check Status Now';
+  }
+}
+
+async function loadWebsites() {
+  try {
+    // Fetch database status
+    const response = await fetch("get_website_status_db.php");
+    const data = await response.json();
+    
+    if (!data.success) {
+      console.error("Error fetching website status:", data.message);
+      return;
+    }
+
+    // Create a map of website status from database
+    const statusMap = {};
+    data.websites.forEach(site => {
+      statusMap[site.website_name] = {
+        status: site.status,
+        http_code: site.http_code,
+        response_time: site.response_time,
+        last_checked: site.last_checked
+      };
+    });
+
+    const websiteGrid = document.getElementById("website-grid");
+    websiteGrid.innerHTML = "";
+
+    websites.forEach(site => {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      // Get status from database
+      const dbStatus = statusMap[site.name];
+      const statusColor = (dbStatus && dbStatus.status == '1') ? '#2e7d32' : '#c62828';
+      const statusIcon = (dbStatus && dbStatus.status == '1') ? '✅' : '❌';
+
+      card.innerHTML = `
+        <div class="card-header" style="background-color:${statusColor}; color:#fff;">
+          <span>${site.name}</span><span class="status">${statusIcon}</span>
+        </div>
+        <iframe src="${site.url}"></iframe>
+        <div class="card-footer">
+          <a href="${site.url}" target="_blank">🔗 Visit</a>
+        </div>
+      `;
+
+      websiteGrid.appendChild(card);
+    });
+
+  } catch (error) {
+    console.error("Website fetch error:", error);
+  }
+}
+
+const websites = [
+  { name: "Lorenzo Shipping", url: "https://www.lorenzoshipping.com" },
+  { name: "NMC Agency", url: "https://www.nmcagency.com.ph/" },
+  { name: "MFPI", url: "https://mfpi.com.ph/" },
+  { name: "Icebox Logistics", url: "https://iceboxlogistics.com.ph/" },
+  { name: "OneStop Logistics", url: "https://onestoplogistics.msl.com.ph/" },
+  { name: "OneStop Distribution", url: "https://www.onestopdistributioninc.com/" },
+  { name: "OneStop Distribution E-commerce", url: "https://shop.onestopdistributioninc.com" },
+  { name: "Worldwide Food Supply", url: "https://www.worldwidefoodsupplyinc.com" },
+  { name: "Billing Portal", url: "http://172.16.29.74:8001" },
+  { name: "CDIMS Portal", url: "http://172.16.28.236:8001" },
+  { name: "OPS Converter", url: "http://172.24.26.142:8001" },
+  { name: "TSD Inventory", url: "http://172.24.27.49:9001" },
+  { name: "CAR Portal", url: "http://172.24.27.49:7001" },
+  { name: "KREAS", url: "http://172.24.27.49:7003" },
+  { name: "PRICS WMS", url : "http://172.16.30.183:81/Live_PRICSWMS" }
+];
+
+// ✅ CALLS OUTSIDE FUNCTION
+loadWebsites();
+setInterval(loadWebsites, 30000);
+
+
+// ------------------- Server Monitor -------------------
+
+async function updateServerStatus() {
+  try {
+    const response = await fetch("get_website_status_db.php");
+    const data = await response.json();
+    
+    if (!data.success) {
+      console.error("Error fetching server status:", data.message);
+      return;
+    }
+
+    const serverGrid = document.getElementById("server-grid");
+    serverGrid.innerHTML = "";
+
+    // Display all websites/servers from database
+    data.websites.forEach(server => {
+      const card = document.createElement("div");
+      card.className = "server-card";
+      card.dataset.status = server.status == '1' ? "up" : "down";
+
+      const statusIcon = server.status == '1' ? '✅' : '❌';
+      const statusText = server.status == '1' ? 'UP' : 'DOWN';
+      const lastChecked = new Date(server.last_checked).toLocaleTimeString();
+
+      card.innerHTML = `
+        <div class="server-info">
+          <div class="server-details">
+            <h3>${server.website_name}</h3>
+            <p style="margin: 0.3rem 0; font-size: 0.9rem; color: #666;">
+              URL: <span style="word-break: break-all;">${server.website_url}</span>
+            </p>
+            <p style="margin: 0.3rem 0; font-size: 0.9rem; color: #666;">
+              Last Checked: <span id="time-${server.website_name.replace(/\s+/g, '-')}">${lastChecked}</span>
+            </p>
+            <p class="status" style="margin: 0.3rem 0; font-size: 1rem; font-weight: bold; color: ${server.status == '1' ? '#2e7d32' : '#c62828'};">
+              ${statusIcon} ${statusText} (HTTP ${server.http_code})
+            </p>
+            <p style="margin: 0.3rem 0; font-size: 0.85rem; color: #999;">
+              Response Time: ${server.response_time || 'N/A'} ms
+            </p>
+          </div>
+        </div>
+      `;
+
+      serverGrid.appendChild(card);
+      
+      // Play alert if status changed to DOWN
+      if (server.status == '0') {
+        alertSound.play();
+      }
+    });
+
+  } catch (error) {
+    console.error("Server fetch error:", error);
+  }
+}
+
+updateServerStatus();
+setInterval(updateServerStatus, 30000);
+
+
+// ------------------- Charts -------------------
+const chartServers = [
+  { name: 'CPFI APP', ip: '10.10.72.7' },
+  { name: 'CPFI DB', ip: '10.10.72.8' },
+  { name: 'CSW DB', ip: '172.16.30.194' },
+  { name: 'CSW APP', ip: '172.16.30.231' }
+];
+
+function drawCharts() {
+  fetch("status_all.json")
+  .then(res => res.json())
+  .then(data => {
+    const chartContainer = document.getElementById("charts-container");
+    chartContainer.innerHTML = "";
+    chartServers.forEach(server => {
+      const entries = data.filter(d => d.PSComputerName === server.ip)
+        .filter(d => (new Date() - new Date(d.timestamp)) <= 3600000);
+      entries.sort((a,b)=> new Date(a.timestamp) - new Date(b.timestamp));
+      const latest = entries.length > 0 ? entries[entries.length-1] : null;
+      if(!latest || (new Date() - new Date(latest.timestamp)) > 1200000){
+        const box = document.createElement("div");
+        box.className = "chart-box";
+        const lastUpdate = latest ? new Date(latest.timestamp).toLocaleTimeString() : "No Data";
+        box.innerHTML = `
+          <h3 style="text-align:center;">${server.name}</h3>
+          <div style="flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;">
+            <div style="font-size:24px;color:darkred;font-weight:bold;">⚠ MONITORING STOPPED</div>
+            <div style="margin-top:10px;font-size:16px;color:#555;">Last Update: ${lastUpdate}</div>
+          </div>
+        `;
+        chartContainer.appendChild(box);
+        return;
+      }
+      const timestamps = entries.map(e=>{ const t=new Date(e.timestamp); return `${t.getHours()}:${t.getMinutes().toString().padStart(2,'0')}`; });
+      const cpuData = entries.map(e=>e.cpu);
+      const memData = entries.map(e=>e.memoryUsedPercent);
+      const avgCpu = cpuData[cpuData.length-1];
+      let cpuColor = "#2e7d32";
+      if(avgCpu > 85) cpuColor = "#c62828";
+      else if(avgCpu > 60) cpuColor = "#ef6c00";
+      const box = document.createElement("div");
+      box.className = "chart-box";
+      const canvasId = `chart-${server.ip.replace(/\./g,'-')}`;
+      box.innerHTML = `<h3 style="text-align:center; margin:5px 0;">${server.name}</h3><div style="flex:1;position:relative;"><canvas id="${canvasId}" style="position:absolute;width:100%;height:100%;"></canvas></div>`;
+      chartContainer.appendChild(box);
+      new Chart(document.getElementById(canvasId),{
+        type:'line',
+        data:{
+          labels:timestamps,
+          datasets:[
+            { label:'CPU (%)', data:cpuData, borderColor:cpuColor, backgroundColor:'rgba(200,0,0,0.08)', tension:0.3 },
+            { label:'Memory (%)', data:memData, borderColor:'#336699', backgroundColor:'rgba(51,102,153,0.1)', tension:0.3 }
+          ]
+        },
+        options:{
+          responsive:true,
+          animation:false,
+          maintainAspectRatio:false,
+          plugins:{ legend:{ position:'bottom' } },
+          scales:{
+            y:{ beginAtZero:true, max:100, title:{ display:true,text:'Usage %'} },
+            x:{ title:{ display:true,text:'Time'} }
+          }
+        }
+      });
+    });
+  })
+  .catch(err => console.error("Chart error:",err));
+}
+drawCharts();
+setInterval(drawCharts, 30000);
+
+// ------------------- Backup Slide -------------------
+function updateBackupStatus() {
+  fetch("backup_status.json")
+    .then(res => res.json())
+    .then(data => {
+      const container = document.getElementById("backup-status");
+      container.innerHTML = "";
+
+      if (!data || data.length === 0) {
+        container.innerHTML = `<p style="color:red;text-align:center;">No backup data found</p>`;
+        return;
+      }
+
+      // ===== SORT PRIORITY =====
+      const priority = { FAILED:1, STALE:2, WARNING:3, OK:4 };
+      data.sort((a,b)=> (priority[a.Status]||5) - (priority[b.Status]||5));
+
+      // ===== GROUPING BY TYPE =====
+      const daily = data.filter(d => d.Type === "DAILY");
+      const weekly = data.filter(d => d.Type === "WEEKLY");
+
+      function renderRow(title, items) {
+        if(items.length === 0) return;
+
+        const rowTitle = document.createElement("h2");
+        rowTitle.style.textAlign = "center";
+        rowTitle.style.color = "#5a3e36";
+        rowTitle.textContent = title;
+        container.appendChild(rowTitle);
+
+        const row = document.createElement("div");
+        row.className = "grid";
+
+        items.forEach(folder => {
+          const card = document.createElement("div");
+          card.className = "card";
+
+          // ===== STATUS COLOR =====
+          let headerColor = "#9E9E9E";
+          let statusText = folder.Status;
+
+          switch (folder.Status) {
+            case "OK":
+              headerColor = "#2e7d32";
+              statusText = "✅ OK";
+              break;
+
+            case "WARNING":
+              headerColor = "#ef6c00";
+              statusText = "⚠ WARNING";
+              break;
+
+            case "STALE":
+              headerColor = "#c62828";
+              statusText = "❌ STALE";
+              break;
+
+            case "FAILED":
+              headerColor = "#b71c1c";
+              statusText = "🚨 FAILED (0 KB)";
+              card.style.animation = "heartbeat 1.5s infinite"; // highlight critical
+              break;
+
+            case "EMPTY":
+              headerColor = "#c62828";
+              statusText = "❌ EMPTY";
+              break;
+
+            case "INACCESSIBLE":
+              headerColor = "#616161";
+              statusText = "⚠ INACCESSIBLE";
+              break;
+          }
+
+          const lastUpdate = folder.LastUpdate
+            ? new Date(folder.LastUpdate).toLocaleString()
+            : "N/A";
+
+          const fileSize = folder.FileSizeMB
+            ? folder.FileSizeMB + " MB"
+            : "N/A";
+
+          card.innerHTML = `
+            <div class="card-header" style="background-color:${headerColor}; display:flex; justify-content:space-between;">
+              <span>${folder.FolderName}</span>
+              <span>${statusText}</span>
+            </div>
+
+            <div class="card-footer">
+              <p><b>Type:</b> ${folder.Type}</p>
+              <p><b>Latest File:</b> ${folder.LatestFile || 'N/A'}</p>
+              <p><b>Size:</b> ${fileSize}</p>
+              <p><b>Last Modified:</b> ${lastUpdate}</p>
+            </div>
+          `;
+
+          row.appendChild(card);
+        });
+
+        container.appendChild(row);
+      }
+
+      // ===== RENDER =====
+      renderRow("📅 Daily Backups", daily);
+      renderRow("🗄️ Weekly Backups", weekly);
+
+    })
+    .catch(err => {
+      console.error("Backup status error:", err);
+      document.getElementById("backup-status").innerHTML =
+        `<p style="color:red;text-align:center;">Failed to fetch backup status</p>`;
+    });
+}
+
+
+// ------------------- Slide 5: Disk Space -------------------
+let diskCharts = {};
+function updateDiskSpaceCharts() {
+  const container = document.getElementById("diskspace-charts");
+  container.innerHTML = "";
+
+  fetch("http://localhost/prod/conan/diskspace.json")
+    .then(res => res.json())
+    .then(data => {
+
+      if (!data || data.length === 0) {
+        container.innerHTML = `<p style="color:red;text-align:center;">No disk data found</p>`;
+        return;
+      }
+	  
+	  const uniqueData = Object.values(
+  data.reduce((acc, item) => {
+    acc[item.Path] = item;
+    return acc;
+  }, {})
+);
+
+      uniqueData.forEach(disk =>  {
+
+        const usedGB = disk.UsedGB ?? 0;
+        const freeGB = disk.FreeGB ?? 0;
+        const totalGB = disk.TotalGB ?? 0;
+        const usage = disk.UsedPerc ?? 0;
+
+        const canvasId = `disk-${disk.Path.replace(/[:\\]/g,'-')}`;
+
+        let color = "#1976d2";
+        if (usage > 85) color = "#c62828";
+        else if (usage > 60) color = "#ef6c00";
+
+        const card = document.createElement("div");
+        card.className = "card";
+
+        card.innerHTML = `
+          <div class="card-header" style="background:${color}; width:100%; text-align:center;">
+            ${diskNameMap[disk.Path] || disk.Path}
+          </div>
+
+          <div style="width:140px; height:140px; margin:10px auto;">
+            <canvas id="${canvasId}"></canvas>
+          </div>
+
+          <div class="card-footer" style="font-size:0.9rem; line-height:1.6;">
+            <div><b>Used:</b> ${usedGB} GB</div>
+            <div><b>Free:</b> ${freeGB} GB</div>
+            <div><b>Total:</b> ${totalGB} GB</div>
+          </div>
+        `;
+
+        container.appendChild(card);
+
+        const centerTextPlugin = {
+          id: 'centerText',
+          beforeDraw(chart) {
+            const { width, height, ctx } = chart;
+            ctx.restore();
+
+            const value = chart.config.data.datasets[0].data[0];
+            const total = chart.config.data.datasets[0].data.reduce((a,b)=>a+b,0);
+            const percent = total > 0 ? ((value/total)*100).toFixed(1) : 0;
+
+            ctx.font = "bold 18px Segoe UI";
+            ctx.fillStyle = "#333";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+
+            ctx.fillText(percent + "%", width / 2, height / 2);
+            ctx.save();
+          }
+        };
+
+      const ctx = document.getElementById(canvasId);
+
+// 🔥 DESTROY existing chart first
+if (diskCharts[canvasId]) {
+  diskCharts[canvasId].destroy();
+}
+
+// ✅ CREATE NEW
+diskCharts[canvasId] = new Chart(ctx, {
+  type: 'doughnut',
+  data: {
+    labels: ['Used', 'Free'],
+    datasets: [{
+      data: [usedGB, freeGB],
+      backgroundColor: [color, '#e3f2fd']
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    cutout: '70%',
+    plugins: { legend: { display: false } }
+  },
+  plugins: [centerTextPlugin]
+});
+
+      }); // ✅ CLOSE forEach
+
+    }) // ✅ CLOSE then
+
+    .catch(err => {
+      console.error("Disk error:", err);
+      container.innerHTML = `<p style="color:red;text-align:center;">Failed to load disk data</p>`;
+    });
+}
+const diskNameMap = {
+  "X": "Database Backup",
+  "Y": "Server Log",
+  "172.16.30.231\\C:": "CSW App (C:)",
+  "172.16.30.194\\C:": "CSW DB (C:)",
+  "172.16.30.194\\E:": "CSW DB (E:)",
+  "172.16.28.209\\E:": "SAPB1 DB (E:)",
+  "172.16.28.189\\C:": "Softrack DB (C:)",
+  "172.16.28.189\\E:": "Softrack DB (E:)",
+  "172.16.30.147\\E:": "Amos DB (E:)",
+  "172.16.30.183\\C:": "PRICS WMS (C:)",
+  "172.16.30.183\\E:": "PRICS WMS (E:)",
+  "C:": "Local Disk (C:)"
+};
+updateDiskSpaceCharts();
+setInterval(updateDiskSpaceCharts, 30000);
+updateBackupStatus();
+setInterval(updateBackupStatus, 30000);
+
+// ------------------- Slide Rotation -------------------
+let slideIndex=0;
+const slides=document.querySelectorAll(".slide");
+setInterval(()=>{
+  slides[slideIndex].classList.remove("active");
+  slideIndex=(slideIndex+1)%slides.length;
+  slides[slideIndex].classList.add("active");
+},30000);
+</script>
+</body>
+</html>

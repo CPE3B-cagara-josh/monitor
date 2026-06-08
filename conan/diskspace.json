@@ -1,0 +1,128 @@
+﻿[
+    {
+        "Path":  "C:",
+        "Type":  "Local",
+        "TotalGB":  487.73,
+        "UsedGB":  73.25,
+        "FreeGB":  414.48,
+        "UsedPerc":  15.02,
+        "Status":  "OK"
+    },
+    {
+        "Path":  "X",
+        "Type":  "Network",
+        "TotalGB":  10701.09,
+        "UsedGB":  1235.16,
+        "FreeGB":  9465.93,
+        "UsedPerc":  11.54,
+        "Status":  "OK"
+    },
+    {
+        "Path":  "Y",
+        "Type":  "Network",
+        "TotalGB":  1863.02,
+        "UsedGB":  0.34,
+        "FreeGB":  1862.68,
+        "UsedPerc":  0.02,
+        "Status":  "OK"
+    },
+    {
+        "Path":  "172.16.30.231\\C:",
+        "Type":  "Remote",
+        "TotalGB":  299.39,
+        "UsedGB":  174.77,
+        "FreeGB":  124.62,
+        "UsedPerc":  58.38,
+        "Status":  "OK"
+    },
+    {
+        "Path":  "172.16.30.194\\C:",
+        "Type":  "Remote",
+        "TotalGB":  499.39,
+        "UsedGB":  44.13,
+        "FreeGB":  455.26,
+        "UsedPerc":  8.84,
+        "Status":  "OK"
+    },
+    {
+        "Path":  "172.16.30.194\\E:",
+        "Type":  "Remote",
+        "TotalGB":  501,
+        "UsedGB":  319.5,
+        "FreeGB":  181.5,
+        "UsedPerc":  63.77,
+        "Status":  "OK"
+    },
+    {
+        "Path":  "172.16.28.209\\E:",
+        "Type":  "Remote",
+        "TotalGB":  300,
+        "UsedGB":  155.38,
+        "FreeGB":  144.62,
+        "UsedPerc":  51.79,
+        "Status":  "OK"
+    },
+    {
+        "Path":  "172.16.28.189\\C:",
+        "Type":  "Remote",
+        "TotalGB":  299.66,
+        "UsedGB":  215.29,
+        "FreeGB":  84.37,
+        "UsedPerc":  71.84,
+        "Status":  "OK"
+    },
+    {
+        "Path":  "172.16.28.189\\E:",
+        "Type":  "Remote",
+        "TotalGB":  300,
+        "UsedGB":  216.09,
+        "FreeGB":  83.91,
+        "UsedPerc":  72.03,
+        "Status":  "OK"
+    },
+    {
+        "Path":  "172.16.28.189\\C:",
+        "Type":  "Remote",
+        "TotalGB":  299.66,
+        "UsedGB":  215.29,
+        "FreeGB":  84.37,
+        "UsedPerc":  71.84,
+        "Status":  "OK"
+    },
+    {
+        "Path":  "172.16.28.189\\E:",
+        "Type":  "Remote",
+        "TotalGB":  300,
+        "UsedGB":  216.09,
+        "FreeGB":  83.91,
+        "UsedPerc":  72.03,
+        "Status":  "OK"
+    },
+    {
+        "Path":  "172.16.30.147\\E:",
+        "Type":  "Remote",
+        "TotalGB":  498.05,
+        "UsedGB":  353.38,
+        "FreeGB":  144.67,
+        "UsedPerc":  70.95,
+        "Status":  "OK"
+    },
+    {
+        "Path":  "172.16.30.183\\C:",
+        "Type":  "Remote",
+        "TotalGB":  299.39,
+        "UsedGB":  39.95,
+        "FreeGB":  259.44,
+        "UsedPerc":  13.34,
+        "Status":  "OK"
+    },
+    {
+        "Path":  "172.16.30.183\\E:",
+        "Type":  "Remote",
+        "TotalGB":  500,
+        "UsedGB":  10.55,
+        "FreeGB":  489.45,
+        "UsedPerc":  2.11,
+        "Status":  "OK"
+    }
+]

@@ -1,0 +1,33 @@
+=====================
+SENDING EMAIL FAILED
+2023-05-30 16:34:45
+cris.lamprea@msl.com.ph;jerry.losanes@msl.com.ph;raymar.palicpic@msl.com.ph
+=====================
+SENDING EMAIL FAILED
+2023-05-30 16:35:43
+cris.lamprea@msl.com.ph;jerry.losanes@msl.com.ph;raymar.palicpic@msl.com.ph
+=====================
+SENDING EMAIL FAILED
+2023-05-31 09:23:42
+cris.lamprea@msl.com.ph;jerry.losanes@msl.com.ph;raymar.palicpic@msl.com.ph
+=====================
+SENDING EMAIL FAILED
+2023-05-31 09:39:35
+cris.lamprea@msl.com.ph;jerry.losanes@msl.com.ph;raymar.palicpic@msl.com.ph
+=====================
+2023-05-31 09:56:21
+SEND EMAIL SUCCESS 
+
+=====================
+SENDING EMAIL FAILED
+2023-05-31 09:58:12
+cris.lamprea@msl.com.ph;jerry.losanes@msl.com.ph;raymar.palicpic@msl.com.ph
+=====================
+SENDING EMAIL FAILED
+2023-05-31 10:02:10
+cris.lamprea@msl.com.ph;jerry.losanes@msl.com.ph;raymar.palicpic@msl.com.ph
+=====================
+2023-05-31 10:04:15
+SEND EMAIL SUCCESS 
+cris.lamprea@msl.com.ph;jerry.losanes@msl.com.ph;raymar.palicpic@msl.com.ph
+delete from prod_correction_action_portal_db.trx01_autoemail where car_id='LSC-BCDECF23-NC-001' and mail_type='DEPARTMENT'

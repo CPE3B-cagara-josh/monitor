@@ -1,0 +1,52 @@
+{
+  "websites": [
+    {
+      "name": "Lorenzo Shipping",
+      "url": "https://www.lorenzoshipping.com"
+    },
+    {
+      "name": "NMC Agency",
+      "url": "https://www.nmcagency.com.ph"
+    },
+    {
+      "name": "MFPI",
+      "url": "https://mfpi.com.ph"
+    },
+    {
+      "name": "Icebox Logistics",
+      "url": "https://iceboxlogistics.com.ph"
+    },
+    {
+      "name": "OneStop Logistics",
+      "url": "https://onestoplogistics.msl.com.ph"
+    },
+    {
+      "name": "OneStop Distribution",
+      "url": "https://www.onestopdistributioninc.com"
+    },
+    {
+      "name": "Worldwide Food Supply",
+      "url": "https://www.worldwidefoodsupplyinc.com"
+    },
+    {
+      "name": "Billing Portal",
+      "url": "http://172.16.29.74:8001"
+    },
+    {
+      "name": "CDIMS Portal",
+      "url": "http://172.16.28.236:8001"
+    },
+    {
+      "name": "OPS Converter",
+      "url": "http://172.24.26.142:8001"
+    },
+    {
+      "name": "TSD Inventory",
+      "url": "http://msl-tsdapps:9001"
+    },
+    {
+      "name": "Nomination Portal",
+      "url": "http://172.24.27.49:9002"
+    }
+  ]
+}
